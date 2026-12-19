@@ -41,6 +41,13 @@
 			layers = <COLEMAK>;
 		};
 		
+		combo_alt {
+			timeout-ms = <40>;
+			key-positions = <12 24>;
+			bindings = <&kp LALT>;
+			layers = <COLEMAK>;
+		};
+
 		combo_numpad_L {
 			timeout-ms = <25>;
             key-positions = <5 17>;
@@ -73,13 +80,14 @@
 		default_layer {
 			display-name = "Colemak";
 // -----------------------------------------------------------------------------------------
-// | GUI/TAB  |    Q   |  W  |  F  |  P   |  B  |	|  J  |  L  |  U  |  Y  |   ;    | DEL |
-// | ALT/CAPS | SHFT/A |  R  |  S  |  T   |  G  |	|  M  |  N  |  E  |  I  | SHFT/O |  '  |
+// | TAB      |    Q   |  W  |  F  |  P   |  B  |	|  J  |  L  |  U  |  Y  |   ;    |  '  |
+// | SHIFT    |    A   |  R  |  S  |  T   |  G  |	|  M  |  N  |  E  |  I  |   O    | SHIFT |
 // | CTRL     |    Z   |  X  |  C  |  D   |  V  |	|  K  |  H  |  ,  |  .  |   /    | ESC |
+// ALT = combo of the two left-edge keys (SHIFT + CTRL)
 // 						     | LWR | BKSP | RSE |	| ENT | SPC | NAV |
 			bindings = <
-   &hm LGUI TAB  &kp Q 	     &kp W &kp F     &kp P    &kp B     &kp J   &kp L     &kp U     &kp Y   &kp SEMI	&kp DEL
-   &hm LALT CAPS &hm LSHFT A &kp R &kp S     &kp T    &kp G     &kp M   &kp N     &kp E     &kp I   &hm RSHFT O &kp SQT
+   &kp TAB       &kp Q 	     &kp W &kp F     &kp P    &kp B     &kp J   &kp L     &kp U     &kp Y   &kp SEMI	&kp SQT
+   &kp LSHFT     &kp A       &kp R &kp S     &kp T    &kp G     &kp M   &kp N     &kp E     &kp I   &kp O       &kp RSHFT
    &kp LCTRL     &kp Z		 &kp X &kp C	 &kp D    &kp V	    &kp K   &kp H     &kp COMMA &kp DOT &kp FSLH	&kp ESC
 								   &mo LOWER &kp BSPC &mo RAISE &kp RET &kp SPACE &mo NAV
 			>;
@@ -135,12 +143,12 @@
 // -----------------------------------------------------------------------------------------
 // |  TAB |  1  |  2  |  3  |  4  |  5  |   |  6  | 7  |  8  |  9  |  0  | BKSP |
 // | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | F1  | F2 | F3  | F4  | F5  |  F6  |
-// | SHFT |STUDIO|    |     |     |     |   | F7  | F8 |  F9 | F10 | F11 |  F12 |
+// | GUI  |STUDIO|    |     |     |     |   | F7  | F8 |  F9 | F10 | F11 |  F12 |
 //                    | GUI |     | SPC |   | ENT |    | ALT |
 			bindings = <
    &kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         	&kp N6  &kp N7 &kp N8 &kp N9  &kp N0  &kp BSPC
    &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   	&kp F1  &kp F2 &kp F3 &kp F4  &kp F5  &kp F6
-   &kp LSHFT  &studio_unlock &trans     &trans       &trans       &trans         	&kp F7  &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
+   &kp LGUI    &studio_unlock &trans     &trans       &trans       &trans         	&kp F7  &kp F8 &kp F9 &kp F10 &kp F11 &kp F12
 										&kp LGUI     &trans       &kp SPACE      	&kp RET &trans &kp RALT
 			>;
 		};
@@ -168,7 +176,7 @@
 // |   |     |     |     |     |     |   |    |      |      |     |       |    |
 //                 |     |     |     |   |    |      |      |
 			bindings = <
-   &kp  TAB  &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp HOME &kp UP   &kp END   &kp PG_UP &kp RPAR
+   &kp  TAB  &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp HOME &kp UP   &kp END   &kp PG_UP &kp DEL
    &kp LCTRL &trans   &trans &trans   &trans   &trans      &kp MINUS &kp LEFT &kp DOWN &kp RIGHT &kp PG_DN &kp BSLH
    &kp LSHFT &trans   &trans &trans   &trans   &trans      &kp UNDER &kp PLUS &kp LBRC &kp RBRC  &kp PIPE  &kp TILDE
                     	     &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
